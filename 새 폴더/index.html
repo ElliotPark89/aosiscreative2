@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AosisCreative — LinkedIn Growth & B2B Pipeline</title>
+  <meta name="description" content="AosisCreative는 링크드인 기반 B2B 리드/브랜딩/채용을 자동화하고 운영합니다. 타겟 추출, 콜드메시지 시퀀스, CRM, 콘텐츠까지 한 번에." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0B0D10;
+      --panel:#0F1217;
+      --text:#E9EEF5;
+      --muted:#AAB4C3;
+      --line:rgba(233,238,245,.12);
+      --accent:#7AA7FF;
+      --accent2:#A7F0D0;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(122,167,255,.18), transparent 55%),
+        radial-gradient(700px 500px at 85% 30%, rgba(167,240,208,.10), transparent 55%),
+        var(--bg);
+      letter-spacing:-0.2px;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,13,16,.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(122,167,255,.95), rgba(167,240,208,.65));
+      box-shadow: var(--shadow);
+    }
+    .brand strong{font-weight:600; letter-spacing:0.2px}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.menu{
+  gap: 24px;
+}
+    .menu a:hover{color:var(--text)}
+    .cta{
+      padding:10px 14px; border-radius:999px;
+      border:1px solid rgba(122,167,255,.35);
+      background: rgba(122,167,255,.12);
+      color:var(--text);
+      font-size:14px;
+    }
+    .cta:hover{background: rgba(122,167,255,.18)}
+    .hero{padding:78px 0 46px}
+    .kicker{color:var(--muted); font-size:14px; letter-spacing:0.6px; text-transform:uppercase}
+    h1{
+      margin:14px 0 14px;
+      font-size: clamp(34px, 4.5vw, 58px);
+      line-height:1.05;
+      font-weight:600;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height:1.65;
+      max-width: 58ch;
+    }
+    .hero-actions{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:14px;
+    }
+    .btn.primary{
+      border-color: rgba(167,240,208,.35);
+      background: rgba(167,240,208,.10);
+    }
+    .btn:hover{background: rgba(255,255,255,.06)}
+    .btn.primary:hover{background: rgba(167,240,208,.14)}
+    .grid3{
+      display:grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:14px; margin-top:38px;
+    }
+    .stat{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,18,23,.55);
+    }
+    .stat b{display:block; font-size:22px; font-weight:600}
+    .stat span{display:block; margin-top:6px; color:var(--muted); font-size:13px; line-height:1.5}
+    section{padding:44px 0}
+    .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:16px}
+    .section-head h2{margin:0; font-size:22px; font-weight:600}
+    .section-head p{margin:0; color:var(--muted); max-width:64ch; line-height:1.6; font-size:14px}
+    .cards{
+      display:grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:14px;
+    }
+    .card{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,18,23,.45);
+      min-height: 160px;
+    }
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--line);
+      padding:6px 10px; border-radius:999px;
+      margin-bottom:10px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px; font-weight:600}
+    .card ul{margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.6}
+    .split{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:14px;
+      align-items:stretch;
+    }
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,18,23,.45);
+      padding:18px;
+    }
+    .pricing{
+      display:grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:14px;
+    }
+    .price{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,18,23,.45);
+      padding:18px;
+    }
+    .price .name{font-weight:600}
+    .price .won{margin:10px 0 0; font-size:26px; font-weight:600}
+    .price .desc{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.6}
+    .price ul{margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.7}
+    .faq{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    details{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,18,23,.45);
+      padding:14px 16px;
+    }
+    summary{cursor:pointer; font-weight:600}
+    details p{color:var(--muted); line-height:1.7; font-size:13px}
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    .field{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+    label{font-size:13px; color:var(--muted)}
+    input, textarea, select{
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .footer{
+      padding:34px 0 50px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .muted{color:var(--muted)}
+    @media (max-width: 900px){
+      .grid3, .cards, .pricing{grid-template-columns:1fr}
+      .split, .faq, .contact{grid-template-columns:1fr}
+      .menu{display:none}
+      .hero{padding-top:54px}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="./logo.png" alt="AosisCreative logo" class="logo-img" />
+      </a>
+      <nav class="menu" aria-label="섹션 이동">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="cta" href="#contact">무료 진단 요청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">LinkedIn Growth / B2B Pipeline / HR</div>
+        <h1>하이엔드 링크드인 운영으로<br/>리드·브랜딩·채용을 “시스템”으로 만듭니다.</h1>
+        <p class="sub">
+          타겟 추출 → 콜드메시지 시퀀스 → 콘텐츠/바이럴 → CRM/퍼널 운영까지.
+          AosisCreative는 링크드인에서 성과가 나오는 운영 체계를 설계하고 실행합니다.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">무료 진단 요청</a>
+          <a class="btn" href="#packages">패키지 비교 보기</a>
+        </div>
+
+        <div class="grid3" aria-label="핵심 성과 지표">
+          <div class="stat">
+            <b>연 2–3천+</b>
+            <span>협업사/리드 발굴 목표(키워드 기반 타겟팅 & 시퀀스 운영)</span>
+          </div>
+          <div class="stat">
+            <b>팔로워 1만+</b>
+            <span>연간 목표(계정/기업페이지 최적화 + 콘텐츠 + 초청/바이럴)</span>
+          </div>
+          <div class="stat">
+            <b>40+ 옵션</b>
+            <span>회사/규모/직무/직급/지역/업계/학력/1촌 등 정교한 타겟 매칭</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Services</h2>
+          <p>“무작정 메시지”가 아니라, 타겟·카피·시퀀스·운영을 하나의 파이프라인으로 설계합니다.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="tag">01 · LinkedIn 운영</div>
+            <h3>개인/기업 계정 관리</h3>
+            <ul>
+              <li>개인/기업 브랜딩, 프로필/페이지 최적화</li>
+              <li>키워드 기반 협업사 발굴 자동화</li>
+              <li>세일망 구축(콜드메시지·퍼널·CRM)</li>
+              <li>구인/구직 자동화(리스트화·메시지)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tag">02 · Growth</div>
+            <h3>사업개발/세일즈/마케팅</h3>
+            <ul>
+              <li>정교한 타겟 매칭으로 의사결정자 발굴</li>
+              <li>성과 카피 기반 AI 메시지 최적화</li>
+              <li>쇼케이스/이벤트/피쳐드 노출 전략</li>
+              <li>피드 기반 B2B/B2C 홍보</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tag">03 · HR</div>
+            <h3>채용 타겟팅 & 리크루팅</h3>
+            <ul>
+              <li>국적/직무/직책/기술 기반 후보자 리스트화</li>
+              <li>후보 분석 → 2차 우선순위 리스트 구성</li>
+              <li>콜드메시지로 빠른 채용 파이프라인 구축</li>
+              <li>구인 공고 상단 노출 세팅</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="split">
+          <div class="panel" id="process">
+            <div class="section-head" style="margin-bottom:10px">
+              <h2>Process</h2>
+              <p>“발굴 → 대화 → 전환”이 끊기지 않게 운영 구조를 만듭니다.</p>
+            </div>
+            <ul class="muted" style="line-height:1.9; margin:0; padding-left:18px; font-size:14px">
+              <li><b>Targeting</b> — 40+ 조건으로 ICP 정교화</li>
+              <li><b>Copy</b> — 성과 카피 기반 메시지/시퀀스 설계</li>
+              <li><b>Operation</b> — CRM·퍼널·리드 전환 루프 운영</li>
+              <li><b>Content</b> — 주 1–2회 인사이트 콘텐츠로 신뢰/브랜딩</li>
+              <li><b>Reporting</b> — 실행/반응/전환 기반 개선</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:10px">
+              <h2>Optional</h2>
+              <p>필요시 확장 모듈을 붙입니다.</p>
+            </div>
+            <ul class="muted" style="line-height:1.9; margin:0; padding-left:18px; font-size:14px">
+              <li>브랜드 마케팅(키워드/SEO 기반 전략)</li>
+              <li>UA 마케팅(GDN/Meta 등 다채널 집행)</li>
+              <li>VIP 유저 채널 구축 & 매출 극대화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Packages</h2>
+          <p>운영 수준에 따라 필요한 “리드/콘텐츠/전환” 범위를 선택합니다. (월 단위)</p>
+        </div>
+
+        <div class="pricing">
+          <div class="price">
+            <div class="name">C Level</div>
+            <div class="won">₩545,000</div>
+            <p class="desc">최소 단위로 리드 파이프라인을 가동합니다.</p>
+            <ul>
+              <li>타겟 프로파일 추출 1,000명</li>
+              <li>콜드메시지 150건</li>
+              <li>콘텐츠 월 2건(300+ 단어)</li>
+            </ul>
+          </div>
+
+          <div class="price">
+            <div class="name">B Level</div>
+            <div class="won">₩895,000</div>
+            <p class="desc">리드 확보 + 기업페이지 성장까지 함께.</p>
+            <ul>
+              <li>타겟 프로파일 추출 2,500명</li>
+              <li>콜드메시지 250건</li>
+              <li>기업 페이지 팔로워 구축(초청)</li>
+              <li>콘텐츠 월 4건</li>
+            </ul>
+          </div>
+
+          <div class="price">
+            <div class="name">A Level</div>
+            <div class="won">₩1,345,000</div>
+            <p class="desc">전환 시퀀스까지 포함한 풀 스택 운영.</p>
+            <ul>
+              <li>타겟 프로파일 추출 5,000명</li>
+              <li>콜드메시지 400건</li>
+              <li>리드 전환 시퀀스(1촌→미팅)</li>
+              <li>팔로워 구축 + 콘텐츠 월 6건</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="panel">
+          <div class="section-head" style="margin-bottom:10px">
+            <h2>기업페이지 최적화 (B 레벨)</h2>
+            <p>직원 계정 수 + 기업페이지 최적화 + 콘텐츠 기반으로 브랜드 신뢰를 올립니다.</p>
+          </div>
+          <ul class="muted" style="line-height:1.9; margin:0; padding-left:18px; font-size:14px">
+            <li>직원 40명 계정 생성/최적화/기업 소속 처리: <b>₩1,200,000</b></li>
+            <li>기업 계정 운영 1개월(최적화 + 콘텐츠 월 3건): <b>₩640,000</b></li>
+            <li><b>합계: ₩1,840,000</b></li>
+            <li>직원 계정 작업은 1개당 <b>₩35,000</b>으로 산출 가능</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ</h2>
+          <p>실무에서 가장 자주 나오는 질문들만 정리했습니다.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>계정 제재(리스크)는 없나요?</summary>
+            <p>대량 발송이 아니라 타겟 품질·메시지 개인화·전송 빈도 관리로 리스크를 낮춥니다. 운영 전 계정 상태/목표에 맞춰 안전 범위를 설계합니다.</p>
+          </details>
+          <details>
+            <summary>성과는 어떤 방식으로 리포팅하나요?</summary>
+            <p>타겟 수/전송 수/응답률/전환(미팅)/콘텐츠 반응(도달·팔로워)을 기준으로 주기 리포팅하고, 다음 사이클을 개선합니다.</p>
+          </details>
+          <details>
+            <summary>브랜딩 콘텐츠는 어떤 톤으로 작성하나요?</summary>
+            <p>업종/타겟/제품에 맞춰 “인사이트 중심”으로 구성합니다. 과장된 광고 문구보다 신뢰가 쌓이는 톤을 우선합니다.</p>
+          </details>
+          <details>
+            <summary>광고(LinkedIn Ads)도 가능한가요?</summary>
+            <p>가능합니다. 다만 광고 효율을 위해 기업페이지 최적화를 선행하고, 예산/목표에 따라 세팅 범위를 협의합니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>15분 무료 진단으로 “타겟/메시지/퍼널” 중 어디부터 손봐야 하는지 빠르게 잡아드립니다.</p>
+        </div>
+
+        <div class="contact">
+          <div class="panel">
+            <h3 style="margin:0 0 10px; font-size:16px">빠른 연락</h3>
+            <p class="muted" style="margin:0; line-height:1.8; font-size:14px">
+              Email: <a href="mailto:Andrew@aosiscreative.biz">Andrew@aosiscreative.biz</a><br/>
+              Phone: <a href="tel:+821081850779">010-8185-0779</a>
+            </p>
+            <div style="height:12px"></div>
+            <p class="muted" style="margin:0; line-height:1.8; font-size:13px">
+              ※ 폼으로 남겨주시면, 목표/예산/타겟에 맞춰 패키지를 빠르게 추천드릴 수 있어요.
+            </p>
+          </div>
+
+          <div class="panel">
+            <form onsubmit="return handleSubmit(event)">
+              <div class="field">
+                <label for="name">이름 / 회사</label>
+                <input id="name" name="name" placeholder="예: 홍길동 / ABC Corp" required />
+              </div>
+              <div class="field">
+                <label for="goal">목표</label>
+                <select id="goal" name="goal" required>
+                  <option value="">선택</option>
+                  <option>리드/미팅 파이프라인</option>
+                  <option>기업/개인 브랜딩</option>
+                  <option>채용(후보 발굴)</option>
+                  <option>기타</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="msg">상세 요청</label>
+                <textarea id="msg" name="msg" placeholder="타겟(국가/직무/직급/업계), 목표 수치, 현재 상황 등을 적어주세요." required></textarea>
+              </div>
+              <div class="field">
+                <button class="btn primary" type="submit">문의 내용 이메일로 보내기</button>
+                <span class="muted" style="font-size:12px; line-height:1.6">
+                  버튼을 누르면 이메일 작성창이 열립니다(서버 없이 정적 페이지로 동작).
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <script>
+          function handleSubmit(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const goal = document.getElementById('goal').value;
+            const msg  = document.getElementById('msg').value.trim();
+            const subject = encodeURIComponent(`[AosisCreative 문의] ${goal} — ${name}`);
+            const body = encodeURIComponent(
+              `이름/회사: ${name}\n목표: ${goal}\n\n요청사항:\n${msg}\n\n연락처(선택): \n예산(선택): \n희망 일정(선택): `
+            );
+            window.location.href = `mailto:Andrew@aosiscreative.biz?subject=${subject}&body=${body}`;
+            return false;
+          }
+        </script>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+          <div>© <span id="y"></span> AosisCreative. All rights reserved.</div>
+          <div class="muted">LinkedIn Marketing Agency · Seoul</div>
+        </div>
+        <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
